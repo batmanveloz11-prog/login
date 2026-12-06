@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <title>Holder</title>
+    
+        
+</head>
+
+<body class="bg-white d-flex flex-column min-vh-100">
+    <div class="container my-auto py-5 d-flex justify-content-center align-items-center">
+        <div class="card shadow-lg border-0 rounded-4 p-4 text-center" style="max-width: 450px; width: 100%;">
+            <div class="card-body">
+                <h4 class="fw-bold mb-3">Seleccionar Usuario</h4>
+                
+                <div class="d-flex flex-wrap gap-2 justify-content-center" id="botones-usuarios">
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="1"><i class="bi bi-person me-1"></i> 1</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="2"><i class="bi bi-person me-1"></i> 2</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="3"><i class="bi bi-person me-1"></i> 3</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="4"><i class="bi bi-person me-1"></i> 4</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="5"><i class="bi bi-person me-1"></i> 5</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="6"><i class="bi bi-person me-1"></i> 6</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="7"><i class="bi bi-person me-1"></i> 7</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="8"><i class="bi bi-person me-1"></i> 8</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="9"><i class="bi bi-person me-1"></i> 9</button>
+                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="10"><i class="bi bi-person me-1"></i> 10</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal tamaño estándar: centrado y con scroll -->
+    <div class="modal fade" id="getUsuario" tabindex="-1" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow-lg bg-white">
+                <div class="modal-header bg-black text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="modalUsuarioLabel">Ver Usuario</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body text-start">
+                    <!-- Datos personales -->
+                    <h6 class="fw-bold text-black mb-3"><i class="bi bi-person-circle me-1"></i>Datos personales</h6>
+                    <div class="mb-3">
+                        <label for="id" class="form-label fw-semibold">ID</label>
+                        <input type="text" id="id" class="form-control" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label fw-semibold">Nombre</label>
+                        <input type="text" id="nombre" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label fw-semibold">Usuario</label>
+                        <input type="text" id="usuario" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-semibold">Correo Electrónico</label>
+                        <input type="email" id="correo" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label fw-semibold">Teléfono</label>
+                        <input type="text" id="telefono" class="form-control">
+                    </div>
+                    <div class="mb-4">
+                        <label for="website" class="form-label fw-semibold">Sitio web</label>
+                        <input type="text" id="website" class="form-control">
+                    </div>
+
+                    <!-- Dirección -->
+                    <h6 class="fw-bold text-danger mb-3"><i class="bi bi-geo-alt me-1"></i>Dirección</h6>
+                    <div class="mb-3">
+                        <label for="calle" class="form-label fw-semibold">Calle</label>
+                        <input type="text" id="calle" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="suite" class="form-label fw-semibold">Suite</label>
+                        <input type="text" id="suite" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ciudad" class="form-label fw-semibold">Ciudad</label>
+                        <input type="text" id="ciudad" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="zipcode" class="form-label fw-semibold">Código postal</label>
+                        <input type="text" id="zipcode" class="form-control">
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <label for="lat" class="form-label fw-semibold">Latitud</label>
+                            <input type="text" id="lat" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for="lng" class="form-label fw-semibold">Longitud</label>
+                            <input type="text" id="lng" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Empresa -->
+                    <h6 class="fw-bold text-danger mb-3"><i class="bi bi-building me-1"></i>Empresa</h6>
+                    <div class="mb-3">
+                        <label for="empresa" class="form-label fw-semibold">Nombre</label>
+                        <input type="text" id="empresa" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="catchPhrase" class="form-label fw-semibold">Frase</label>
+                        <input type="text" id="catchPhrase" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="bs" class="form-label fw-semibold">BS</label>
+                        <input type="text" id="bs" class="form-control">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>Cancelar
+                    </button>
+                    <button type="button" class="btn btn-success" id="btnSave">
+                        <i class="bi bi-bookmark-check-fill me-1"></i>Guardar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/APPs.js"></script>
+</body>
+
+</html>

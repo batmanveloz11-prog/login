@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <title>Clima</title>
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+    <div class="container my-auto py-5 d-flex justify-content-center align-items-center">
+        <div class="card shadow-lg border-0 rounded-4 p-4 text-center" style="max-width: 560px; width: 100%;">
+            <div class="card-body">
+                <h4 class="fw-bold mb-4"><i class="bi bi-cloud-sun me-2 text-primary"></i>Consultar clima</h4>
+
+                <!-- Buscador -->
+                <form id="formBuscar" class="mb-3" autocomplete="off">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" id="buscador" class="form-control" placeholder="Ciudad (ej. Guadalajara o Madrid,ES)" aria-label="Buscar ciudad">
+                        <button type="submit" class="btn btn-primary">Buscar</button>
+                        <button type="button" id="btnUbicacion" class="btn btn-outline-primary" title="Usar mi ubicación" aria-label="Usar mi ubicación">
+                            <i class="bi bi-crosshair"></i>
+                        </button>
+                    </div>
+                    <div class="form-text text-start">Tip: añade el código de país (<code>Paris,FR</code>) para evitar ciudades con el mismo nombre.</div>
+                </form>
+
+                <!-- Búsquedas recientes -->
+                <div id="bloqueRecientes" class="text-start mb-3 d-none">
+                    <div class="small text-muted mb-2"><i class="bi bi-clock-history me-1"></i>Recientes</div>
+                    <div id="recientes" class="d-flex flex-wrap gap-2"></div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Ciudades rápidas -->
+                <div class="small text-muted mb-2 text-start">Ciudades populares</div>
+                <div class="d-flex flex-wrap gap-2 justify-content-center" id="botones-ciudades">
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Mexico City,MX"><i class="bi bi-geo-alt me-1"></i>CDMX</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Guadalajara,MX"><i class="bi bi-geo-alt me-1"></i>Guadalajara</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Monterrey,MX"><i class="bi bi-geo-alt me-1"></i>Monterrey</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Puebla,MX"><i class="bi bi-geo-alt me-1"></i>Puebla</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Tijuana,MX"><i class="bi bi-geo-alt me-1"></i>Tijuana</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Cancun,MX"><i class="bi bi-geo-alt me-1"></i>Cancún</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Merida,MX"><i class="bi bi-geo-alt me-1"></i>Mérida</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Leon,MX"><i class="bi bi-geo-alt me-1"></i>León</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Queretaro,MX"><i class="bi bi-geo-alt me-1"></i>Querétaro</button>
+                    <button type="button" class="btn btn-outline-primary rounded-3" data-ciudad="Oaxaca,MX"><i class="bi bi-geo-alt me-1"></i>Oaxaca</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de resultados -->
+    <div class="modal fade" id="getClima" tabindex="-1" aria-labelledby="modalClimaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow-lg bg-white">
+                <div class="modal-header bg-primary text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="modalClimaLabel">Clima</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body text-start">
+                    <div id="cargando" class="text-center py-5 d-none">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="mt-2 mb-0">Consultando clima...</p>
+                    </div>
+                    <div id="error" class="alert alert-danger d-none" role="alert"></div>
+
+                    <div id="contenido" class="d-none">
+                        <!-- Resumen -->
+                        <div class="text-center mb-3">
+                            <img id="icono" src="" alt="" width="100" height="100">
+                            <h1 class="display-4 fw-bold mb-0" id="tempGrande">--</h1>
+                            <p class="text-muted text-capitalize fs-5 mb-1" id="descripcionGrande">--</p>
+                            <p class="small text-muted mb-0" id="subtitulo">--</p>
+                        </div>
+
+                        <!-- Pestañas -->
+                        <ul class="nav nav-tabs nav-fill mb-3" id="tabsClima" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#panelActual" type="button" role="tab"><i class="bi bi-thermometer-half me-1"></i>Actual</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelDetalles" type="button" role="tab"><i class="bi bi-wind me-1"></i>Detalles</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelAire" type="button" role="tab"><i class="bi bi-lungs me-1"></i>Aire</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelPronostico" type="button" role="tab"><i class="bi bi-calendar3 me-1"></i>5 días</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="panelActual" role="tabpanel">
+                                <div class="row g-3" id="gridActual"></div>
+                            </div>
+                            <div class="tab-pane fade" id="panelDetalles" role="tabpanel">
+                                <div class="row g-3" id="gridDetalles"></div>
+                            </div>
+                            <div class="tab-pane fade" id="panelAire" role="tabpanel">
+                                <div id="aireResumen" class="mb-3"></div>
+                                <div class="row g-3" id="gridAire"></div>
+                            </div>
+                            <div class="tab-pane fade" id="panelPronostico" role="tabpanel">
+                                <ul class="list-group list-group-flush" id="listaPronostico"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>Cerrar
+                    </button>
+                    <button type="button" class="btn btn-success" id="btnActualizar">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/APPs.js"></script>
+</body>
+
+</html>
