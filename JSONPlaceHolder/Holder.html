@@ -7,8 +7,6 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <title>Holder</title>
-    
-        
 </head>
 
 <body class="bg-white d-flex flex-column min-vh-100">
@@ -18,16 +16,16 @@
                 <h4 class="fw-bold mb-3">Seleccionar Usuario</h4>
                 
                 <div class="d-flex flex-wrap gap-2 justify-content-center" id="botones-usuarios">
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="1"><i class="bi bi-person me-1"></i> 1</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="2"><i class="bi bi-person me-1"></i> 2</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="3"><i class="bi bi-person me-1"></i> 3</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="4"><i class="bi bi-person me-1"></i> 4</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="5"><i class="bi bi-person me-1"></i> 5</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="6"><i class="bi bi-person me-1"></i> 6</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="7"><i class="bi bi-person me-1"></i> 7</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="8"><i class="bi bi-person me-1"></i> 8</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="9"><i class="bi bi-person me-1"></i> 9</button>
-                    <button type="button" class="btn-solid theme-accent btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="10"><i class="bi bi-person me-1"></i> 10</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="1"><i class="bi bi-person me-1"></i> 1</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="2"><i class="bi bi-person me-1"></i> 2</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="3"><i class="bi bi-person me-1"></i> 3</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="4"><i class="bi bi-person me-1"></i> 4</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="5"><i class="bi bi-person me-1"></i> 5</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="6"><i class="bi bi-person me-1"></i> 6</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="7"><i class="bi bi-person me-1"></i> 7</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="8"><i class="bi bi-person me-1"></i> 8</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="9"><i class="bi bi-person me-1"></i> 9</button>
+                    <button type="button" class="btn btn-dark btn-lg rounded-3" data-bs-toggle="modal" data-bs-target="#getUsuario" data-user-id="10"><i class="bi bi-person me-1"></i> 10</button>
                 </div>
             </div>
         </div>
@@ -42,76 +40,122 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
 
+                <!-- Navegador de pestañas (queda fijo, no se desplaza) -->
+                <ul class="nav nav-tabs nav-fill px-3 pt-2 bg-white" id="usuarioTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active text-black" id="tab-datos-btn" data-bs-toggle="tab" data-bs-target="#pane-datos" type="button" role="tab">
+                            <i class="bi bi-person-lines-fill me-1"></i>Datos
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-black" id="tab-posts-btn" data-bs-toggle="tab" data-bs-target="#pane-posts" type="button" role="tab">
+                            <i class="bi bi-chat-square-text me-1"></i>Posts <span class="badge text-bg-dark" id="count-posts">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-black" id="tab-albums-btn" data-bs-toggle="tab" data-bs-target="#pane-albums" type="button" role="tab">
+                            <i class="bi bi-images me-1"></i>Albums <span class="badge text-bg-dark" id="count-albums">0</span>
+                        </button>
+                    </li>
+                </ul>
+
                 <div class="modal-body text-start">
-                    <!-- Datos personales -->
-                    <h6 class="fw-bold text-black mb-3"><i class="bi bi-person-circle me-1"></i>Datos personales</h6>
-                    <div class="mb-3">
-                        <label for="id" class="form-label fw-semibold">ID</label>
-                        <input type="text" id="id" class="form-control" readonly>
-                    </div>
-                    <div class="mb-3">
-                        <label for="nombre" class="form-label fw-semibold">Nombre</label>
-                        <input type="text" id="nombre" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="usuario" class="form-label fw-semibold">Usuario</label>
-                        <input type="text" id="usuario" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="correo" class="form-label fw-semibold">Correo Electrónico</label>
-                        <input type="email" id="correo" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="telefono" class="form-label fw-semibold">Teléfono</label>
-                        <input type="text" id="telefono" class="form-control">
-                    </div>
-                    <div class="mb-4">
-                        <label for="website" class="form-label fw-semibold">Sitio web</label>
-                        <input type="text" id="website" class="form-control">
-                    </div>
+                    <div class="tab-content">
 
-                    <!-- Dirección -->
-                    <h6 class="fw-bold text-danger mb-3"><i class="bi bi-geo-alt me-1"></i>Dirección</h6>
-                    <div class="mb-3">
-                        <label for="calle" class="form-label fw-semibold">Calle</label>
-                        <input type="text" id="calle" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="suite" class="form-label fw-semibold">Suite</label>
-                        <input type="text" id="suite" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="ciudad" class="form-label fw-semibold">Ciudad</label>
-                        <input type="text" id="ciudad" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="zipcode" class="form-label fw-semibold">Código postal</label>
-                        <input type="text" id="zipcode" class="form-control">
-                    </div>
-                    <div class="row g-3 mb-4">
-                        <div class="col-6">
-                            <label for="lat" class="form-label fw-semibold">Latitud</label>
-                            <input type="text" id="lat" class="form-control">
-                        </div>
-                        <div class="col-6">
-                            <label for="lng" class="form-label fw-semibold">Longitud</label>
-                            <input type="text" id="lng" class="form-control">
-                        </div>
-                    </div>
+                        <!-- Pestaña 1: Datos -->
+                        <div class="tab-pane fade show active" id="pane-datos" role="tabpanel">
+                            <form id="formUsuario">
+                                <!-- Datos Personales -->
+                                <h6 class="fw-bold text-uppercase text-muted small mb-2">Datos Personales</h6>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <label for="id" class="form-label small mb-1">ID</label>
+                                        <input type="text" class="form-control form-control-sm" id="id" readonly>
+                                    </div>
+                                    <div class="col-8">
+                                        <label for="nombre" class="form-label small mb-1">Nombre</label>
+                                        <input type="text" class="form-control form-control-sm" id="nombre">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="usuario" class="form-label small mb-1">Usuario</label>
+                                        <input type="text" class="form-control form-control-sm" id="usuario">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="correo" class="form-label small mb-1">Correo</label>
+                                        <input type="email" class="form-control form-control-sm" id="correo">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="telefono" class="form-label small mb-1">Teléfono</label>
+                                        <input type="text" class="form-control form-control-sm" id="telefono">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="website" class="form-label small mb-1">Sitio Web</label>
+                                        <input type="text" class="form-control form-control-sm" id="website">
+                                    </div>
+                                </div>
 
-                    <!-- Empresa -->
-                    <h6 class="fw-bold text-danger mb-3"><i class="bi bi-building me-1"></i>Empresa</h6>
-                    <div class="mb-3">
-                        <label for="empresa" class="form-label fw-semibold">Nombre</label>
-                        <input type="text" id="empresa" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="catchPhrase" class="form-label fw-semibold">Frase</label>
-                        <input type="text" id="catchPhrase" class="form-control">
-                    </div>
-                    <div class="mb-3">
-                        <label for="bs" class="form-label fw-semibold">BS</label>
-                        <input type="text" id="bs" class="form-control">
+                                <hr class="my-2">
+
+                                <!-- Dirección -->
+                                <h6 class="fw-bold text-uppercase text-muted small mb-2">Dirección</h6>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label for="calle" class="form-label small mb-1">Calle</label>
+                                        <input type="text" class="form-control form-control-sm" id="calle">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="suite" class="form-label small mb-1">Suite / Depto</label>
+                                        <input type="text" class="form-control form-control-sm" id="suite">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="ciudad" class="form-label small mb-1">Ciudad</label>
+                                        <input type="text" class="form-control form-control-sm" id="ciudad">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="zipcode" class="form-label small mb-1">Código Postal</label>
+                                        <input type="text" class="form-control form-control-sm" id="zipcode">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="lat" class="form-label small mb-1">Latitud</label>
+                                        <input type="text" class="form-control form-control-sm" id="lat">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="lng" class="form-label small mb-1">Longitud</label>
+                                        <input type="text" class="form-control form-control-sm" id="lng">
+                                    </div>
+                                </div>
+
+                                <hr class="my-2">
+
+                                <!-- Empresa -->
+                                <h6 class="fw-bold text-uppercase text-muted small mb-2">Empresa</h6>
+                                <div class="row g-2">
+                                    <div class="col-12">
+                                        <label for="empresa" class="form-label small mb-1">Nombre de la Empresa</label>
+                                        <input type="text" class="form-control form-control-sm" id="empresa">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="catchPhrase" class="form-label small mb-1">Eslogan</label>
+                                        <input type="text" class="form-control form-control-sm" id="catchPhrase">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="bs" class="form-label small mb-1">Giro / BS</label>
+                                        <input type="text" class="form-control form-control-sm" id="bs">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Pestaña 2: Posts -->
+                        <div class="tab-pane fade" id="pane-posts" role="tabpanel">
+                            <div id="lista-posts"></div>
+                        </div>
+
+                        <!-- Pestaña 3: Albums -->
+                        <div class="tab-pane fade" id="pane-albums" role="tabpanel">
+                            <div id="lista-albums"></div>
+                        </div>
+
                     </div>
                 </div>
 

@@ -13,24 +13,36 @@
     <div class="container my-auto py-5 d-flex justify-content-center align-items-center">
         <div class="card shadow-lg border-0 rounded-4 p-4 text-center" style="max-width: 560px; width: 100%;">
             <div class="card-body">
-                <h4 class="fw-bold mb-4"><i class="bi bi-cloud-sun me-2 text-primary"></i>Consultar clima</h4>
+                <!-- Encabezado con selector °C / °F -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold mb-0"><i class="bi bi-cloud-sun me-2 text-primary"></i>Consultar clima</h4>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Unidad de temperatura">
+                        <button type="button" class="btn btn-primary" data-unidad="metric">°C</button>
+                        <button type="button" class="btn btn-outline-primary" data-unidad="imperial">°F</button>
+                    </div>
+                </div>
 
-                <!-- Buscador -->
-                <form id="formBuscar" class="mb-3" autocomplete="off">
+                <!-- Buscador con autocompletado -->
+                <form id="formBuscar" class="mb-3 position-relative" autocomplete="off">
                     <div class="input-group input-group-lg">
                         <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                        <input type="text" id="buscador" class="form-control" placeholder="Ciudad (ej. Guadalajara o Madrid,ES)" aria-label="Buscar ciudad">
+                        <input type="text" id="buscador" class="form-control" placeholder="Buscar ciudad (ej. Guadalajara, Madrid...)" aria-label="Buscar ciudad">
                         <button type="submit" class="btn btn-primary">Buscar</button>
                         <button type="button" id="btnUbicacion" class="btn btn-outline-primary" title="Usar mi ubicación" aria-label="Usar mi ubicación">
                             <i class="bi bi-crosshair"></i>
                         </button>
                     </div>
-                    <div class="form-text text-start">Tip: añade el código de país (<code>Paris,FR</code>) para evitar ciudades con el mismo nombre.</div>
+                    <!-- Lista desplegable de sugerencias -->
+                    <div id="sugerencias" class="list-group position-absolute w-100 shadow-sm text-start d-none" style="z-index: 1050; top: 100%;"></div>
+                    <div class="form-text text-start">Escribe al menos 3 letras para ver coincidencias exactas.</div>
                 </form>
 
                 <!-- Búsquedas recientes -->
                 <div id="bloqueRecientes" class="text-start mb-3 d-none">
-                    <div class="small text-muted mb-2"><i class="bi bi-clock-history me-1"></i>Recientes</div>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small text-muted"><i class="bi bi-clock-history me-1"></i>Recientes</span>
+                        <button type="button" id="btnLimpiarHistorial" class="btn btn-link btn-sm text-muted text-decoration-none p-0">Limpiar</button>
+                    </div>
                     <div id="recientes" class="d-flex flex-wrap gap-2"></div>
                 </div>
 
@@ -91,7 +103,7 @@
                                 <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelAire" type="button" role="tab"><i class="bi bi-lungs me-1"></i>Aire</button>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelPronostico" type="button" role="tab"><i class="bi bi-calendar3 me-1"></i>5 días</button>
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#panelPronostico" type="button" role="tab"><i class="bi bi-calendar3 me-1"></i>Pronóstico</button>
                             </li>
                         </ul>
 
@@ -107,6 +119,9 @@
                                 <div class="row g-3" id="gridAire"></div>
                             </div>
                             <div class="tab-pane fade" id="panelPronostico" role="tabpanel">
+                                <div class="small text-muted fw-semibold mb-2">Próximas 24 horas</div>
+                                <div class="d-flex gap-2 overflow-auto pb-2 mb-3" id="listaHoras"></div>
+                                <div class="small text-muted fw-semibold mb-1">Próximos días</div>
                                 <ul class="list-group list-group-flush" id="listaPronostico"></ul>
                             </div>
                         </div>
@@ -126,7 +141,7 @@
     </div>
 
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="js/APPs.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 
 </html>
